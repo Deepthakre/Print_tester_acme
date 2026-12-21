@@ -1,0 +1,2 @@
+REPLACE THIS FILE with the QZ Tray trusted digital certificate text.
+See README.md before connecting to the printer.
