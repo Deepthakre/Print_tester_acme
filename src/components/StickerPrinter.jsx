@@ -56,6 +56,7 @@ export default function StickerPrinter() {
   const physicalRows = useMemo(() => template.columns === 2 ? Math.ceil(activeLabels.length / 2) : activeLabels.length, [activeLabels.length, template.columns]);
   const printPageWidth = template.mediaWidth;
   const printPageHeight = template.columns === 2 ? physicalRows * template.labelHeight : template.labelHeight;
+  const pageOrientation = template.labelWidth > template.labelHeight ? 'Landscape' : 'Portrait';
 
   const updateProduct = (id, field, value) => setLabels((current) => current.map((item) => item.id === id ? { ...item, [field]: value, ...(field === 'qrId' && item.qrValue === item.qrId ? { qrValue: value } : {}) } : item));
   const updateScan = (id, field, value) => setScanLabels((current) => current.map((item) => item.id === id ? { ...item, [field]: value } : item));
@@ -86,7 +87,7 @@ export default function StickerPrinter() {
       setPreviewOpen(false);
       return;
     }
-    setMessage({ type: 'info', text: 'Choose TSC TTP-244 Pro in the print dialog and verify the loaded label size and 100% scale.' });
+    setMessage({ type: 'info', text: `Choose TSC TTP-244 Pro, set ${template.mediaWidth} × ${template.labelHeight} mm and ${pageOrientation}, disable auto-rotate, and use 100% / Actual size.` });
     setPreviewOpen(false);
     window.print();
   };
@@ -100,14 +101,14 @@ export default function StickerPrinter() {
 
       {template.columns === 2 ? (
         <Alert severity="info" sx={{ mb: 2 }}>
-          <Typography fontWeight={700}>3Two-column roll setup</Typography>
+          <Typography fontWeight={700}>4Two-column roll setup</Typography>
           <Typography component="div" variant="body2">
             Stickers print side-by-side in one matrix per batch. The page is 102 mm wide × {printPageHeight} mm long for this batch ({physicalRows} row(s)). Use this custom size instead of 4 × 6 in the TSC driver, select 100% / Actual size with no rotation, and let the printer driver handle the label gap and sensor.
           </Typography>
         </Alert>
       ) : (
         <Alert severity="info" sx={{ mb: 2 }}>
-          In the print dialog choose TSC TTP-244 Pro, set media to {template.mediaWidth} mm wide × {template.labelHeight} mm high, use Portrait with rotation off, and select 100% / Actual size.
+          In the print dialog choose TSC TTP-244 Pro, set media to {template.mediaWidth} mm wide × {template.labelHeight} mm high, use {pageOrientation} with auto-rotate off, and select 100% / Actual size.
         </Alert>
       )}
       <Alert severity={message.type} sx={{ mb: 2 }}>{message.text}</Alert>
@@ -189,7 +190,7 @@ export default function StickerPrinter() {
 
 function StickerPreview({ labels, templateId, stickerType, columns, labelWidth, columnGap }) {
   const renderLabel = (label, index) => (
-    <div className={`preview-position preview-position-${templateId}`} key={label.id}>
+    <div className="preview-position" key={label.id}>
       <div className="preview-order">{index === 0 ? `${index + 1} · START` : index + 1}</div>
       <PrintSticker label={label} templateId={templateId} stickerType={stickerType} />
     </div>
