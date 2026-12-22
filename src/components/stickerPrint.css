@@ -4,8 +4,8 @@
   body { margin: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body * { visibility: hidden !important; }
   .print-stage, .print-stage * { visibility: visible !important; }
-  .print-stage { display: block !important; position: absolute; left: 0; top: 0; color: #000; font-family: Arial, Helvetica, sans-serif; }
-  .print-small-row { display: grid; grid-template-columns: 50mm 50mm; column-gap: 2mm; width: 102mm; height: 50mm; break-after: page; page-break-after: always; }
+  .print-stage { display: block !important; position: absolute; left: 0; top: 0; box-sizing: border-box; color: #000; font-family: Arial, Helvetica, sans-serif; }
+  .print-small-row { display: grid; direction: ltr; grid-template-columns: 50mm 50mm; column-gap: 2mm; width: 102mm; height: 50mm; break-after: page; page-break-after: always; }
   .print-small-row:last-child { break-after: auto; page-break-after: auto; }
   .print-sticker { box-sizing: border-box; position: relative; overflow: hidden; border: .2mm solid #888; background: #fff; color: #000; padding: 1.2mm; break-inside: avoid; page-break-inside: avoid; }
   .print-small { width: 50mm; height: 50mm; }

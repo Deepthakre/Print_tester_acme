@@ -63,16 +63,21 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`, choose the sticker design and roll size, then click **Print**. The browser print dialog should preselect the Windows default printer. Confirm **TSC TTP-244 Pro**, the matching label size, and 100% scale before printing. Browser security requires this dialog; printing is not silent, and the dialog may include a PDF option.
+Open `http://127.0.0.1:5173`, choose the sticker design and roll size, then click **Print**. Browser security requires the print dialog; printing is not silent, and the dialog may include a PDF option.
 
-### Calibrate and test
+### Two-column 50 × 50 mm roll: setup and print direction
 
-1. Load the selected roll and calibrate its gap/black-mark sensor in the TSC driver/printer settings.
-2. Set the matching label size in the TSC driver.
-3. Print one or two test labels first.
-4. Scan the QR and check text size, position, darkness, feed and registration.
-5. Adjust driver media/scaling settings if required for the actual stock/printer.
-6. Only then print a larger batch.
+The print order is row-wise: **1 top-left → 2 top-right → 3 next-row left → 4 next-row right**.
+
+1. Load the 50 × 50 mm two-column roll and calibrate the gap/black-mark sensor on the printer.
+2. In TSC Windows Printing Preferences, choose custom media **102 mm wide × 50 mm high**. This width includes both 50 mm labels and their 2 mm horizontal gap.
+3. Set orientation to **Landscape** and turn off any 90°/automatic rotation setting.
+4. Choose the **Small — 50 × 50 mm, two columns** roll in the app. Add labels in pairs; the app lays them out left-to-right, then advances to the next row.
+5. Click **Print**. In the print dialog, select **TSC TTP-244 Pro**, verify the preview shows two stickers side-by-side, and set scale to **100% / Actual size** with no margins or fit-to-page scaling.
+6. If the preview shows only one column or rotated text, cancel and correct the TSC media width/orientation before printing.
+7. Print two labels first, scan the QR codes, and check alignment, darkness and feed before printing a larger batch.
+
+For the one-column 100 × 70 mm and 100 × 150 mm rolls, set matching media dimensions in the driver and use **Portrait** with rotation off.
 
 The browser print layout uses the configured fields and supplied footer. Very small 50 × 50 mm footer text must be checked on the real thermal label.
 
@@ -84,7 +89,7 @@ npm run build
 
 ## Important limitations
 
-- The printer has not been physically tested; verify scaling, positioning, darkness and registration with a real test print.
+- The printer has not been physically tested; verify the TSC driver's custom media, orientation, scaling, positioning, darkness and registration with a real test print.
 - Browser printing requires the print dialog and cannot guarantee that the Windows default printer remains selected.
 - QR payloads are limited to 180 characters in the starter generator. Prefer a short unique ID or URL.
 

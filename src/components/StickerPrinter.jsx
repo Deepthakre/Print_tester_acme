@@ -82,7 +82,18 @@ export default function StickerPrinter() {
         <Chip label="Windows default printer" color="primary" variant="outlined" />
       </Stack>
 
-      <Alert severity="warning" sx={{ mb: 2 }}>Printing uses the Windows print dialog and your default printer. Confirm TSC TTP-244 Pro is selected, the correct roll size is loaded, and scaling is set to 100%. The 2 mm gap on the small roll is horizontal, between the two columns.</Alert>
+      {template.columns === 2 ? (
+        <Alert severity="info" sx={{ mb: 2 }}>
+          <Typography fontWeight={700}>1.1Two-column start and print order</Typography>
+          <Typography component="div" variant="body2">
+            Start at 1 (top-left), print 2 (top-right), then advance to the next row for 3 (left) and 4 (right). In the TSC driver, set media to 102 mm wide × 50 mm high, Landscape, with rotation off. In the print dialog choose TSC TTP-244 Pro and 100% / Actual size. Preview should show two stickers side by side.
+          </Typography>
+        </Alert>
+      ) : (
+        <Alert severity="info" sx={{ mb: 2 }}>
+          In the print dialog choose TSC TTP-244 Pro, set media to {template.mediaWidth} mm wide × {template.labelHeight} mm high, use Portrait with rotation off, and select 100% / Actual size.
+        </Alert>
+      )}
       <Alert severity={message.type} sx={{ mb: 2 }}>{message.text}</Alert>
       <Grid container spacing={3}>
         <Grid item xs={12} lg={8}>
@@ -122,7 +133,7 @@ export default function StickerPrinter() {
           <Divider sx={{ my: 2 }} /><Typography variant="body2" color="text.secondary">The browser cannot print silently. Use the print dialog to verify your TSC printer and label-media settings before sending each job.</Typography>
         </CardContent></Card></Grid>
       </Grid>
-      <div className="print-stage" aria-hidden="true">
+      <div className="print-stage" aria-hidden="true" style={{ width: `${template.mediaWidth}mm` }}>
         <style>{`@page { size: ${template.mediaWidth}mm ${template.labelHeight}mm; margin: 0; }`}</style>
         {template.columns === 2
           ? Array.from({ length: physicalRows }, (_, row) => (
