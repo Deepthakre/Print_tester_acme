@@ -5,8 +5,7 @@ import {
 } from '@mui/material';
 import { QRCodeSVG } from 'qrcode.react';
 import { TEMPLATES } from '../printing/printerConfig.js';
-import { generateTSPL } from '../printing/tsplGenerator.js';
-import { connectQZ, findPrinter, printTSPL } from '../printing/qzService.js';
+import './stickerPrint.css';
 
 const COMPANY = {
   manufacturer: 'Manufactured By: AcmePaints',
@@ -49,10 +48,7 @@ export default function StickerPrinter() {
   const [stickerType, setStickerType] = useState('product');
   const [labels, setLabels] = useState([blankLabel(), blankLabel()]);
   const [scanLabels, setScanLabels] = useState([scanLabel(), scanLabel()]);
-  const [gaps, setGaps] = useState({ small: '', medium: '', large: '' });
-  const [printer, setPrinter] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState({ type: 'info', text: 'Connect the TSC TTP-244 Pro thermal printer before printing.' });
+  const [message, setMessage] = useState({ type: 'info', text: 'Printing opens the system print dialog. Your Windows default printer should be the TSC TTP-244 Pro.' });
   const template = TEMPLATES[templateId];
   const activeLabels = stickerType === 'scan' ? scanLabels : labels;
   const physicalRows = useMemo(() => template.columns === 2 ? Math.ceil(activeLabels.length / 2) : activeLabels.length, [activeLabels.length, template.columns]);
@@ -62,18 +58,6 @@ export default function StickerPrinter() {
   const addLabel = () => stickerType === 'scan' ? setScanLabels((current) => [...current, scanLabel()]) : setLabels((current) => [...current, blankLabel()]);
   const removeLabel = (id) => stickerType === 'scan' ? setScanLabels((current) => current.filter((item) => item.id !== id)) : setLabels((current) => current.filter((item) => item.id !== id));
 
-  const connect = async () => {
-    setBusy(true);
-    try {
-      await connectQZ();
-      const name = await findPrinter();
-      setPrinter(name);
-      setMessage({ type: 'success', text: `Connected to ${name}` });
-    } catch (error) {
-      setMessage({ type: 'error', text: error.message || 'Could not connect to QZ Tray.' });
-    } finally { setBusy(false); }
-  };
-
   const validate = () => {
     if (template.columns === 2 && activeLabels.length % 2 !== 0) return 'The 50 × 50 mm two-column roll needs an even number of stickers. Add one more or remove one.';
     const missingIndex = activeLabels.findIndex((item) => !item.qrValue?.trim() || (stickerType === 'product' && (!item.qrId?.trim() || !item.productName?.trim())));
@@ -81,30 +65,24 @@ export default function StickerPrinter() {
     return '';
   };
 
-  const print = async () => {
-    setBusy(true);
-    try {
-      if (!printer) throw new Error('Connect the TSC printer first.');
-      const gapText = gaps[templateId];
-      if (gapText === '' || !Number.isFinite(Number(gapText))) throw new Error('Enter the measured vertical gap for this roll. Do not guess this value.');
-      const error = validate();
-      if (error) throw new Error(error);
-      const commands = generateTSPL(templateId, activeLabels, Number(gapText), stickerType);
-      await printTSPL(printer, commands);
-      setMessage({ type: 'success', text: `Print job sent: ${activeLabels.length} sticker(s), ${physicalRows} physical row(s).` });
-    } catch (error) {
-      setMessage({ type: 'error', text: error.message || 'Printing failed.' });
-    } finally { setBusy(false); }
+  const printLabels = () => {
+    const error = validate();
+    if (error) {
+      setMessage({ type: 'error', text: error });
+      return;
+    }
+    setMessage({ type: 'info', text: 'Choose TSC TTP-244 Pro in the print dialog and verify the loaded label size and 100% scale.' });
+    window.print();
   };
 
   return (
     <Box sx={{ maxWidth: 1440, mx: 'auto', p: { xs: 2, md: 4 } }}>
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} mb={3}>
         <Box><Typography variant="h4" fontWeight={800}>QR Sticker Printer</Typography><Typography color="text.secondary"> 1.1Product labels · QR scan labels · TSC TTP-244 Pro · 203 DPI</Typography></Box>
-        <Stack direction="row" spacing={1} alignItems="center"><Chip label={printer ? 'Printer connected' : 'Printer not connected'} color={printer ? 'success' : 'default'} /><Button variant="outlined" onClick={connect} disabled={busy}>Connect printer</Button></Stack>
+        <Chip label="Windows default printer" color="primary" variant="outlined" />
       </Stack>
 
-      <Alert severity="warning" sx={{ mb: 2 }}>For TSC thermal printing, measure the feed-direction gap for each roll before printing. The 2 mm gap on the small roll is horizontal, between the two columns.</Alert>
+      <Alert severity="warning" sx={{ mb: 2 }}>Printing uses the Windows print dialog and your default printer. Confirm TSC TTP-244 Pro is selected, the correct roll size is loaded, and scaling is set to 100%. The 2 mm gap on the small roll is horizontal, between the two columns.</Alert>
       <Alert severity={message.type} sx={{ mb: 2 }}>{message.text}</Alert>
       <Grid container spacing={3}>
         <Grid item xs={12} lg={8}>
@@ -113,7 +91,6 @@ export default function StickerPrinter() {
             <Grid container spacing={2}>
               <Grid item xs={12} md={6}><TextField select fullWidth label="Sticker design" value={stickerType} onChange={(e) => setStickerType(e.target.value)}><MenuItem value="product">Product information sticker</MenuItem><MenuItem value="scan">QR scan sticker — SCAN QR CODE / PLEASE SCAN</MenuItem></TextField></Grid>
               <Grid item xs={12} md={6}><TextField select fullWidth label="Sticker size / roll" value={templateId} onChange={(e) => setTemplateId(e.target.value)}>{Object.entries(TEMPLATES).map(([key, value]) => <MenuItem key={key} value={key}>{value.name}</MenuItem>)}</TextField></Grid>
-              <Grid item xs={12} md={6}><TextField fullWidth type="number" label="Measured vertical gap (mm)" value={gaps[templateId]} onChange={(e) => setGaps((old) => ({ ...old, [templateId]: e.target.value }))} inputProps={{ min: 0, max: 10, step: 0.1 }} helperText="Measure the actual gap on the loaded roll." /></Grid>
             </Grid>
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap mt={2}><Chip size="small" label={`Media ${template.mediaWidth} × ${template.labelHeight} mm`} /><Chip size="small" label={`${template.columns} column(s)`} />{template.columns === 2 && <Chip size="small" label="Horizontal gap 2 mm" />}<Chip size="small" label="203 DPI" /></Stack>
             <Divider sx={{ my: 3 }} />
@@ -136,17 +113,41 @@ export default function StickerPrinter() {
               </CardContent></Card>)}
             </Stack>
             {template.columns === 2 && activeLabels.length % 2 !== 0 && <Alert severity="info" sx={{ mt: 2 }}>The two-column 50 × 50 mm roll needs an even number of stickers for a complete row.</Alert>}
-            <Button fullWidth variant="contained" size="large" sx={{ mt: 3, py: 1.5 }} disabled={busy || !printer} onClick={print}>{busy ? 'Working…' : `Print ${activeLabels.length} sticker(s) on TSC thermal printer`}</Button>
+            <Button fullWidth variant="contained" size="large" sx={{ mt: 3, py: 1.5 }} onClick={printLabels}>Print {activeLabels.length} sticker(s)</Button>
           </CardContent></Card>
         </Grid>
         <Grid item xs={12} lg={4}><Card variant="outlined"><CardContent>
-          <Typography variant="h6" fontWeight={700} mb={2}>Print summary</Typography><Stack spacing={1.5}><Summary label="Output" value="TSC thermal / TSPL" /><Summary label="Sticker design" value={stickerType === 'product' ? 'Product information' : 'QR scan'} /><Summary label="Printer" value={printer || 'Not connected'} /><Summary label="Sticker format" value={template.name} /><Summary label="Sticker count" value={String(activeLabels.length)} /><Summary label="Physical rows" value={String(physicalRows)} /><Summary label="Vertical gap" value={gaps[templateId] === '' ? 'Not configured' : `${gaps[templateId]} mm`} /></Stack>
+          <Typography variant="h6" fontWeight={700} mb={2}>Print summary</Typography><Stack spacing={1.5}><Summary label="Output" value="Windows print dialog" /><Summary label="Printer" value="Windows default (TSC TTP-244 Pro)" /><Summary label="Sticker design" value={stickerType === 'product' ? 'Product information' : 'QR scan'} /><Summary label="Sticker format" value={template.name} /><Summary label="Sticker count" value={String(activeLabels.length)} /><Summary label="Physical rows" value={String(physicalRows)} /></Stack>
           <Divider sx={{ my: 2 }} /><Typography variant="subtitle2" fontWeight={700} mb={1}>Fixed company footer</Typography><Stack spacing={0.5}>{Object.values(COMPANY).map((line) => <Typography key={line} variant="caption" color="text.secondary">{line}</Typography>)}</Stack>
-          <Divider sx={{ my: 2 }} /><Typography variant="body2" color="text.secondary">Printing uses direct raw TSPL output. Thermal darkness, sensor calibration and feed position require the real TSC printer.</Typography>
+          <Divider sx={{ my: 2 }} /><Typography variant="body2" color="text.secondary">The browser cannot print silently. Use the print dialog to verify your TSC printer and label-media settings before sending each job.</Typography>
         </CardContent></Card></Grid>
       </Grid>
+      <div className="print-stage" aria-hidden="true">
+        <style>{`@page { size: ${template.mediaWidth}mm ${template.labelHeight}mm; margin: 0; }`}</style>
+        {template.columns === 2
+          ? Array.from({ length: physicalRows }, (_, row) => (
+            <div className="print-small-row" key={row}>
+              {activeLabels.slice(row * 2, row * 2 + 2).map((label) => <PrintSticker key={label.id} label={label} templateId={templateId} stickerType={stickerType} />)}
+            </div>
+          ))
+          : activeLabels.map((label) => <PrintSticker key={label.id} label={label} templateId={templateId} stickerType={stickerType} />)}
+      </div>
     </Box>
   );
+}
+
+function PrintSticker({ label, templateId, stickerType }) {
+  if (stickerType === 'scan') return <div className={`print-sticker print-${templateId} scan-sticker`}><div className="scan-heading">SCAN QR CODE</div><QRCodeSVG value={label.qrValue || 'TEST-QR'} level="M" /><div className="scan-footer">PLEASE SCAN</div></div>;
+  const details = [
+    `QR ID : ${label.qrId}`, `Product Name : ${label.productName}`, `Item Code : ${label.itemCode}`,
+    `Batch NO: ${label.batchNo}`, `USP NO : ${label.uspNo}`, `MFG Date : ${label.mfgDate}`,
+    `Size/Qty:${label.sizeQty}`, `MRP:${label.mrp}`,
+  ];
+  return <div className={`print-sticker print-${templateId} product-sticker`}>
+    <div className="product-heading">ACME PAINTS 1.1</div><div className="double-rule" />
+    <div className="product-main"><div className="product-qr"><QRCodeSVG value={label.qrValue || 'TEST-QR'} level="M" /></div><div className="product-fields">{details.map((line) => <div key={line}>{line}</div>)}</div></div>
+    <div className="double-rule footer-rule" /><div className="product-footer">{Object.values(COMPANY).map((line) => <div key={line}>{line}</div>)}</div>
+  </div>;
 }
 
 function Summary({ label, value }) { return <Stack direction="row" justifyContent="space-between" spacing={2}><Typography color="text.secondary" variant="body2">{label}</Typography><Typography variant="body2" fontWeight={600} textAlign="right">{value}</Typography></Stack>; }
