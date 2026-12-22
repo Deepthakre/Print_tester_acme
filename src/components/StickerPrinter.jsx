@@ -100,7 +100,7 @@ export default function StickerPrinter() {
 
       {template.columns === 2 ? (
         <Alert severity="info" sx={{ mb: 2 }}>
-          <Typography fontWeight={700}>2Two-column roll setup</Typography>
+          <Typography fontWeight={700}>3Two-column roll setup</Typography>
           <Typography component="div" variant="body2">
             Stickers print side-by-side in one matrix per batch. The page is 102 mm wide × {printPageHeight} mm long for this batch ({physicalRows} row(s)). Use this custom size instead of 4 × 6 in the TSC driver, select 100% / Actual size with no rotation, and let the printer driver handle the label gap and sensor.
           </Typography>
@@ -189,7 +189,7 @@ export default function StickerPrinter() {
 
 function StickerPreview({ labels, templateId, stickerType, columns, labelWidth, columnGap }) {
   const renderLabel = (label, index) => (
-    <div className="preview-position" key={label.id}>
+    <div className={`preview-position preview-position-${templateId}`} key={label.id}>
       <div className="preview-order">{index === 0 ? `${index + 1} · START` : index + 1}</div>
       <PrintSticker label={label} templateId={templateId} stickerType={stickerType} />
     </div>

@@ -42,7 +42,7 @@ The 50 × 50 mm product label fills the sticker vertically with the brand and pr
 | Selection | Label size | Media width | Columns | Horizontal gap |
 |---|---:|---:|---:|---:|
 | Small | 50 × 50 mm | 102 mm | 2 | 2 mm |
-| Medium | 100 × 70 mm | 100 mm | 1 | 0 mm |
+| Medium | 70 × 100 mm | 70 mm | 1 | 0 mm |
 | Large | 100 × 150 mm | 100 mm | 1 | 0 mm |
 
 The 50 × 50 mm labels are arranged in two columns with a 2 mm horizontal gap (50 + 2 + 50 = 102 mm). The number of labels must be even to complete each physical row.
@@ -76,7 +76,7 @@ The app prints a single matrix per batch in the roll's native orientation: **102
 5. If the system dialog preview does not match the app preview, cancel and correct the TSC driver media/orientation settings.
 6. Print two labels first, scan the QR codes, and check alignment, darkness and feed before printing a larger batch.
 
-For the one-column 100 × 70 mm and 100 × 150 mm rolls, set matching media dimensions in the driver and use **Portrait** with rotation off.
+For the one-column 70 × 100 mm and 100 × 150 mm rolls, set matching media dimensions in the driver and use **Portrait** with rotation off.
 
 The browser print layout uses the configured fields and supplied footer. Small 50 × 50 mm footer text must be checked on the real thermal label.
 

@@ -92,13 +92,13 @@ function smallProductLabel(label, x) {
 
 function mediumProductLabel(label) {
   let commands = textCommand(3, 2.5, 'ACME PAINTS', '3');
-  commands += doubleRuleCommand(1, 7.8, 98);
-  commands += qrCommand(4, 19, label.qrValue, 7);
+  commands += doubleRuleCommand(1, 7.8, 68);
+  commands += qrCommand(3, 19, label.qrValue, 7);
   productLines(label).forEach((line, index) => {
-    commands += wrappedCommands({ x: 42, y: 13 + index * 5.2, value: line, maxChars: 35, lineGap: 4, maxLines: 2, font: '2' });
+    commands += wrappedCommands({ x: 31, y: 13 + index * 5.2, value: line, maxChars: 24, lineGap: 4, maxLines: 2, font: '2' });
   });
-  commands += doubleRuleCommand(1, 54.8, 98);
-  commands += footerCommands({ x: 2, y: 57, maxChars: 75, lineGap: 2.2, font: '1' });
+  commands += doubleRuleCommand(1, 56.8, 68);
+  commands += footerCommands({ x: 2, y: 59, maxChars: 55, lineGap: 2.2, font: '1' });
   return commands;
 }
 
