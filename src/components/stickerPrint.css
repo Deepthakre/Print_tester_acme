@@ -1,11 +1,11 @@
 .print-stage { display: none; }
 
 .preview-rows { display: flex; flex-direction: column; align-items: center; gap: 12px; overflow: auto; padding: 12px; background: #f1f3f5; }
-.preview-grid { display: grid; grid-template-columns: repeat(2, 50mm); justify-content: center; gap: 12px; overflow: auto; padding: 12px; background: #f1f3f5; }
-.preview-position { position: relative; width: 50mm; height: 50mm; }
+.preview-grid { display: grid; grid-template-columns: repeat(2, var(--preview-label-width, 50mm)); justify-content: center; column-gap: var(--preview-column-gap, 12px); row-gap: 12px; overflow: auto; padding: 12px; background: #f1f3f5; }
+.preview-position { position: relative; width: 49mm; height: 50mm; }
 .preview-order { position: absolute; z-index: 1; top: -5mm; left: 0; color: #333; font: 700 12px Arial, Helvetica, sans-serif; transform: rotate(-90deg); transform-origin: top left; }
 .preview-position .print-sticker { box-sizing: border-box; position: relative; overflow: hidden; border: .2mm solid #888; background: #fff; color: #000; padding: 1.2mm; font-family: Arial, Helvetica, sans-serif; }
-.preview-position .print-small { width: 50mm; height: 50mm; }
+.preview-position .print-small { width: 49mm; height: 50mm; }
 .preview-position .print-medium { width: 100mm; height: 70mm; }
 .preview-position .print-large { width: 100mm; height: 150mm; }
 .preview-position .scan-sticker { display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 3mm; }
@@ -29,9 +29,9 @@
 .product-field-label { white-space: nowrap; font-weight: 900; }
 .product-field-value { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
 .footer-rule { margin: 0; }
-.product-footer { display: flex; flex-direction: column; gap: .15mm; font-size: 4pt; line-height: 1.1; font-weight: 700; overflow-wrap: anywhere; }
-.company-line { font-weight: 700; overflow-wrap: anywhere; }
-.company-email, .company-website { font-style: italic; font-weight: 800; }
+.product-footer { display: flex; flex-direction: column; gap: .15mm; font-size: 4.4pt; line-height: 1.08; font-weight: 900; overflow-wrap: anywhere; }
+.company-line { font-weight: 900; overflow-wrap: anywhere; }
+.company-email, .company-website { font-style: italic; font-weight: 900; }
 
 .preview-position .print-medium.product-sticker, .preview-position .print-large.product-sticker { gap: 1mm; padding: 2.5mm; }
 .preview-position .print-medium .product-heading, .preview-position .print-large .product-heading { font-size: 13pt; }
@@ -53,7 +53,7 @@
   .print-stage { display: block !important; position: absolute; left: 0; top: 0; box-sizing: border-box; color: #000; font-family: Arial, Helvetica, sans-serif; }
   .print-small-sheet { display: grid; direction: ltr; grid-template-columns: repeat(2, var(--label-width)); grid-auto-rows: var(--label-height); column-gap: var(--column-gap); row-gap: 0; width: var(--media-width); height: var(--page-height); break-inside: avoid; page-break-inside: avoid; }
   .print-sticker { box-sizing: border-box; position: relative; overflow: hidden; border: .2mm solid #888; background: #fff; color: #000; padding: 1.2mm; break-inside: avoid; page-break-inside: avoid; }
-  .print-small { width: 50mm; height: 50mm; }
+  .print-small { width: var(--label-width); height: 50mm; }
   .print-medium { width: 100mm; height: 70mm; break-after: page; page-break-after: always; }
   .print-large { width: 100mm; height: 150mm; break-after: page; page-break-after: always; }
   .print-medium:last-child, .print-large:last-child { break-after: auto; page-break-after: auto; }

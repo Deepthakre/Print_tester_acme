@@ -63,7 +63,7 @@ export default function StickerPrinter() {
   const removeLabel = (id) => stickerType === 'scan' ? setScanLabels((current) => current.filter((item) => item.id !== id)) : setLabels((current) => current.filter((item) => item.id !== id));
 
   const validate = () => {
-    if (template.columns === 2 && activeLabels.length % 2 !== 0) return 'The 50 × 50 mm two-column roll needs an even number of stickers. Add one more or remove one.';
+    if (template.columns === 2 && activeLabels.length % 2 !== 0) return 'The two-column 49 × 50 mm roll needs an even number of stickers. Add one more or remove one.';
     const missingIndex = activeLabels.findIndex((item) => !item.qrValue?.trim() || (stickerType === 'product' && (!item.qrId?.trim() || !item.productName?.trim())));
     if (missingIndex >= 0) return `Complete the required QR${stickerType === 'product' ? ', QR ID and Product Name' : ' data'} for Sticker ${missingIndex + 1}.`;
     return '';
@@ -119,7 +119,7 @@ export default function StickerPrinter() {
               <Grid item xs={12} md={6}><TextField select fullWidth label="Sticker design" value={stickerType} onChange={(e) => setStickerType(e.target.value)}><MenuItem value="product">Product information sticker</MenuItem><MenuItem value="scan">QR scan sticker — SCAN QR CODE / PLEASE SCAN</MenuItem></TextField></Grid>
               <Grid item xs={12} md={6}><TextField select fullWidth label="Sticker size / roll" value={templateId} onChange={(e) => setTemplateId(e.target.value)}>{Object.entries(TEMPLATES).map(([key, value]) => <MenuItem key={key} value={key}>{value.name}</MenuItem>)}</TextField></Grid>
             </Grid>
-            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap mt={2}><Chip size="small" label={`Media ${template.mediaWidth} × ${template.labelHeight} mm`} /><Chip size="small" label={`${template.columns} column(s)`} />{template.columns === 2 && <Chip size="small" label="Horizontal gap 2 mm" />}<Chip size="small" label="203 DPI" /></Stack>
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap mt={2}><Chip size="small" label={`Media ${template.mediaWidth} × ${template.labelHeight} mm`} /><Chip size="small" label={`${template.columns} column(s)`} />{template.columns === 2 && <Chip size="small" label={`Horizontal gap ${template.horizontalGap} mm`} />}<Chip size="small" label="203 DPI" /></Stack>
             <Divider sx={{ my: 3 }} />
             <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}><Box><Typography variant="h6" fontWeight={700}>{stickerType === 'product' ? 'Product stickers' : 'QR scan stickers'} ({activeLabels.length})</Typography><Typography variant="body2" color="text.secondary">{stickerType === 'product' ? 'Each product has its own QR code and product information.' : 'Each scan sticker has its own QR value.'}</Typography></Box><Button onClick={addLabel}>+ Add sticker</Button></Stack>
             <Stack spacing={2}>
@@ -139,7 +139,7 @@ export default function StickerPrinter() {
                 <Box mt={2} display="flex" alignItems="center" gap={2}><QRCodeSVG value={label.qrValue || 'TEST-QR'} size={76} level="M" /><Typography variant="caption" color="text.secondary">Live QR preview · {label.qrValue || 'Enter QR data'}</Typography></Box>
               </CardContent></Card>)}
             </Stack>
-            {template.columns === 2 && activeLabels.length % 2 !== 0 && <Alert severity="info" sx={{ mt: 2 }}>The two-column 50 × 50 mm roll needs an even number of stickers for a complete row.</Alert>}
+            {template.columns === 2 && activeLabels.length % 2 !== 0 && <Alert severity="info" sx={{ mt: 2 }}>The two-column 49 × 50 mm roll needs an even number of stickers for a complete row.</Alert>}
             <Button fullWidth variant="contained" size="large" sx={{ mt: 3, py: 1.5 }} onClick={openPreview}>Preview before print · {activeLabels.length} sticker(s)</Button>
           </CardContent></Card>
         </Grid>
@@ -176,7 +176,7 @@ export default function StickerPrinter() {
           <Typography variant="body2" color="text.secondary" mb={2}>
             Check the artwork and order. The first sticker is marked START; the print itself follows the numbered row order.
           </Typography>
-          <StickerPreview labels={activeLabels} templateId={templateId} stickerType={stickerType} columns={template.columns} />
+          <StickerPreview labels={activeLabels} templateId={templateId} stickerType={stickerType} columns={template.columns} labelWidth={template.labelWidth} columnGap={template.horizontalGap} />
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setPreviewOpen(false)}>Back to edit</Button>
@@ -187,7 +187,7 @@ export default function StickerPrinter() {
   );
 }
 
-function StickerPreview({ labels, templateId, stickerType, columns }) {
+function StickerPreview({ labels, templateId, stickerType, columns, labelWidth, columnGap }) {
   const renderLabel = (label, index) => (
     <div className="preview-position" key={label.id}>
       <div className="preview-order">{index === 0 ? `${index + 1} · START` : index + 1}</div>
@@ -197,7 +197,7 @@ function StickerPreview({ labels, templateId, stickerType, columns }) {
 
   if (columns === 2) {
     return (
-      <div className="preview-grid">
+      <div className="preview-grid" style={{ '--preview-label-width': `${labelWidth}mm`, '--preview-column-gap': `${columnGap}mm` }}>
         {labels.map(renderLabel)}
       </div>
     );

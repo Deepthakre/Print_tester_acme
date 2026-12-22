@@ -70,18 +70,18 @@ function scanLabel(label, x = 0, templateId = 'small') {
 function smallProductLabel(label, x) {
   const lines = productLines(label);
   let commands = textCommand(x + 2, 2, 'ACME PAINTS', '2');
-  commands += doubleRuleCommand(x + 1, 6.3, 48);
+  commands += doubleRuleCommand(x + 1, 6.3, 47);
   commands += qrCommand(x + 2, 11, label.qrValue, 3);
   lines.forEach((line, index) => {
     commands += wrappedCommands({ x: x + 16, y: 8.5 + index * 3.1, value: line, maxChars: 31, lineGap: 3.1, maxLines: 1, font: '1' });
   });
-  commands += doubleRuleCommand(x + 1, 36.5, 48);
+  commands += doubleRuleCommand(x + 1, 36.5, 47);
   // Footer retains the exact supplied strings. The long address wraps to two lines.
   let y = 39;
   for (const item of company) {
     const maxChars = 46;
     const linesForItem = wrapText(item, maxChars);
-    if (linesForItem.length > 2) throw new Error(`Company footer line is too long for the 50 × 50 mm label: ${item}`);
+    if (linesForItem.length > 2) throw new Error(`Company footer line is too long for the 49 × 50 mm label: ${item}`);
     for (const line of linesForItem) {
       commands += textCommand(x + 1.5, y, line, '1');
       y += 1.65;
@@ -130,7 +130,7 @@ export function generateTSPL(templateId, labels, verticalGap, stickerType = 'pro
   if (!template) throw new Error('Select a valid sticker size.');
   if (!Array.isArray(labels) || labels.length === 0) throw new Error('Add at least one sticker.');
   if (!Number.isFinite(verticalGap) || verticalGap < 0 || verticalGap > 10) throw new Error('Enter the measured vertical gap (0–10 mm) for this roll before printing.');
-  if (template.columns === 2 && labels.length % 2 !== 0) throw new Error('The 50 × 50 mm two-column roll needs an even number of stickers.');
+  if (template.columns === 2 && labels.length % 2 !== 0) throw new Error('The 49 × 50 mm two-column roll needs an even number of stickers.');
   if (stickerType !== 'scan' && stickerType !== 'product') throw new Error('Select a valid sticker design.');
 
   let body = '';

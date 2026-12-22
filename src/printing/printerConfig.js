@@ -10,13 +10,13 @@ export const PRINTER = {
 export const TEMPLATES = {
   small: {
     id: 'small',
-    name: '50 × 50 mm — two columns',
+    name: '49 × 50 mm — two columns',
     mediaWidth: 102,
-    labelWidth: 50,
+    labelWidth: 49,
     labelHeight: 50,
     columns: 2,
-    horizontalGap: 2,
-    secondLabelX: 52,
+    horizontalGap: 4,
+    secondLabelX: 53,
     verticalGap: null,
   },
   medium: {
