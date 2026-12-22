@@ -67,15 +67,14 @@ Open `http://127.0.0.1:5173`, choose the sticker design and roll size, then clic
 
 ### Two-column 50 × 50 mm roll: setup and print direction
 
-The print order is row-wise: **1 top-left → 2 top-right → 3 next-row left → 4 next-row right**.
+The app rotates each two-sticker row 90° clockwise into a **50 × 102 mm** page. In the rotated output, sticker 1 starts at the top, sticker 2 follows below it, and each next pair follows on the next page.
 
 1. Load the 50 × 50 mm two-column roll and calibrate the gap/black-mark sensor on the printer.
-2. In TSC Windows Printing Preferences, choose custom media **102 mm wide × 50 mm high**. This width includes both 50 mm labels and their 2 mm horizontal gap.
-3. Set orientation to **Landscape** and turn off any 90°/automatic rotation setting.
-4. Choose the **Small — 50 × 50 mm, two columns** roll in the app. Add labels in pairs; the app lays them out left-to-right, then advances to the next row.
-5. Click **Print**. In the print dialog, select **TSC TTP-244 Pro**, verify the preview shows two stickers side-by-side, and set scale to **100% / Actual size** with no margins or fit-to-page scaling.
-6. If the preview shows only one column or rotated text, cancel and correct the TSC media width/orientation before printing.
-7. Print two labels first, scan the QR codes, and check alignment, darkness and feed before printing a larger batch.
+2. Choose the **Small — 50 × 50 mm, two columns** roll in the app and add labels in pairs.
+3. Click **Preview before print**. Confirm the clockwise rotation and the numbered start/feed order, then click **Continue to print**.
+4. In the system print dialog, select **TSC TTP-244 Pro**, match the rotated preview orientation, and set scale to **100% / Actual size** with no fit-to-page scaling or additional rotation.
+5. If the system dialog preview does not match the app preview, cancel and correct the TSC driver media/orientation settings.
+6. Print two labels first, scan the QR codes, and check alignment, darkness and feed before printing a larger batch.
 
 For the one-column 100 × 70 mm and 100 × 150 mm rolls, set matching media dimensions in the driver and use **Portrait** with rotation off.
 

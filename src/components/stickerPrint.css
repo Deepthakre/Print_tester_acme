@@ -1,12 +1,45 @@
 .print-stage { display: none; }
 
+.preview-rows { display: flex; flex-direction: column; align-items: center; gap: 12px; overflow: auto; padding: 12px; background: #f1f3f5; }
+.preview-page { position: relative; display: flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 50mm; height: 102mm; background: #fff; }
+.preview-row { display: grid; direction: ltr; grid-template-columns: 50mm 50mm; column-gap: 2mm; width: 102mm; height: 50mm; transform: rotate(90deg); transform-origin: center; }
+.preview-position { position: relative; width: 50mm; height: 50mm; }
+.preview-order { position: absolute; z-index: 1; top: -5mm; left: 0; color: #333; font: 700 12px Arial, Helvetica, sans-serif; transform: rotate(-90deg); transform-origin: top left; }
+.preview-position .print-sticker { box-sizing: border-box; position: relative; overflow: hidden; border: .2mm solid #888; background: #fff; color: #000; padding: 1.2mm; font-family: Arial, Helvetica, sans-serif; }
+.preview-position .print-small { width: 50mm; height: 50mm; }
+.preview-position .print-medium { width: 100mm; height: 70mm; }
+.preview-position .print-large { width: 100mm; height: 150mm; }
+.preview-position .scan-sticker { display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 3mm; }
+.preview-position .scan-heading, .preview-position .scan-footer { font-size: 10pt; font-weight: 800; text-align: center; }
+.preview-position .scan-sticker svg { width: 29mm; height: 29mm; }
+.preview-position .print-medium.scan-sticker svg { width: 42mm; height: 42mm; }
+.preview-position .print-large.scan-sticker svg { width: 65mm; height: 65mm; }
+.preview-position .product-heading { text-align: center; font-size: 8pt; line-height: 1.1; font-weight: 800; margin-bottom: .8mm; }
+.preview-position .double-rule { height: .65mm; border-top: .25mm solid #000; border-bottom: .25mm solid #000; box-sizing: border-box; width: 100%; }
+.preview-position .product-main { display: grid; grid-template-columns: 30% 1fr; gap: 1mm; align-items: center; padding: 1mm 0; }
+.preview-position .product-qr { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.preview-position .product-qr svg { width: 14mm; height: 14mm; }
+.preview-position .product-fields { min-width: 0; font-size: 4.15pt; line-height: 1.22; font-weight: 600; overflow-wrap: anywhere; }
+.preview-position .footer-rule { margin: .5mm 0 .7mm; }
+.preview-position .product-footer { font-size: 3.55pt; line-height: 1.22; font-weight: 600; overflow-wrap: anywhere; }
+.preview-position .print-medium.product-sticker, .preview-position .print-large.product-sticker { padding: 2.5mm; }
+.preview-position .print-medium .product-heading, .preview-position .print-large .product-heading { font-size: 13pt; margin-bottom: 1.5mm; }
+.preview-position .print-medium .product-main, .preview-position .print-large .product-main { grid-template-columns: 32% 1fr; gap: 2mm; padding: 2mm 0; }
+.preview-position .print-medium .product-qr svg { width: 25mm; height: 25mm; }
+.preview-position .print-large .product-qr svg { width: 38mm; height: 38mm; }
+.preview-position .print-medium .product-fields { font-size: 8pt; line-height: 1.45; }
+.preview-position .print-large .product-fields { font-size: 10pt; line-height: 1.55; }
+.preview-position .print-medium .product-footer { font-size: 6.2pt; line-height: 1.35; }
+.preview-position .print-large .product-footer { font-size: 8pt; line-height: 1.5; }
+
 @media print {
   body { margin: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body * { visibility: hidden !important; }
   .print-stage, .print-stage * { visibility: visible !important; }
   .print-stage { display: block !important; position: absolute; left: 0; top: 0; box-sizing: border-box; color: #000; font-family: Arial, Helvetica, sans-serif; }
-  .print-small-row { display: grid; direction: ltr; grid-template-columns: 50mm 50mm; column-gap: 2mm; width: 102mm; height: 50mm; break-after: page; page-break-after: always; }
-  .print-small-row:last-child { break-after: auto; page-break-after: auto; }
+  .print-small-row-page { display: flex; align-items: center; justify-content: center; width: 50mm; height: 102mm; break-after: page; page-break-after: always; }
+  .print-small-row-page:last-child { break-after: auto; page-break-after: auto; }
+  .print-small-row { display: grid; direction: ltr; grid-template-columns: 50mm 50mm; column-gap: 2mm; width: 102mm; height: 50mm; transform: rotate(90deg); transform-origin: center; }
   .print-sticker { box-sizing: border-box; position: relative; overflow: hidden; border: .2mm solid #888; background: #fff; color: #000; padding: 1.2mm; break-inside: avoid; page-break-inside: avoid; }
   .print-small { width: 50mm; height: 50mm; }
   .print-medium { width: 100mm; height: 70mm; break-after: page; page-break-after: always; }

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Alert, Box, Button, Card, CardContent, Chip, Divider, Grid,
+  Alert, Box, Button, Card, CardContent, Chip, Dialog, DialogActions,
+  DialogContent, DialogTitle, Divider, Grid,
   MenuItem, Stack, TextField, Typography,
 } from '@mui/material';
 import { QRCodeSVG } from 'qrcode.react';
@@ -48,10 +49,13 @@ export default function StickerPrinter() {
   const [stickerType, setStickerType] = useState('product');
   const [labels, setLabels] = useState([blankLabel(), blankLabel()]);
   const [scanLabels, setScanLabels] = useState([scanLabel(), scanLabel()]);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [message, setMessage] = useState({ type: 'info', text: 'Printing opens the system print dialog. Your Windows default printer should be the TSC TTP-244 Pro.' });
   const template = TEMPLATES[templateId];
   const activeLabels = stickerType === 'scan' ? scanLabels : labels;
   const physicalRows = useMemo(() => template.columns === 2 ? Math.ceil(activeLabels.length / 2) : activeLabels.length, [activeLabels.length, template.columns]);
+  const printPageWidth = template.columns === 2 ? template.labelHeight : template.mediaWidth;
+  const printPageHeight = template.columns === 2 ? template.mediaWidth : template.labelHeight;
 
   const updateProduct = (id, field, value) => setLabels((current) => current.map((item) => item.id === id ? { ...item, [field]: value, ...(field === 'qrId' && item.qrValue === item.qrId ? { qrValue: value } : {}) } : item));
   const updateScan = (id, field, value) => setScanLabels((current) => current.map((item) => item.id === id ? { ...item, [field]: value } : item));
@@ -65,13 +69,25 @@ export default function StickerPrinter() {
     return '';
   };
 
-  const printLabels = () => {
+  const openPreview = () => {
     const error = validate();
     if (error) {
       setMessage({ type: 'error', text: error });
       return;
     }
+    setMessage({ type: 'info', text: 'Review the label layout and print order before continuing.' });
+    setPreviewOpen(true);
+  };
+
+  const printLabels = () => {
+    const error = validate();
+    if (error) {
+      setMessage({ type: 'error', text: error });
+      setPreviewOpen(false);
+      return;
+    }
     setMessage({ type: 'info', text: 'Choose TSC TTP-244 Pro in the print dialog and verify the loaded label size and 100% scale.' });
+    setPreviewOpen(false);
     window.print();
   };
 
@@ -84,9 +100,9 @@ export default function StickerPrinter() {
 
       {template.columns === 2 ? (
         <Alert severity="info" sx={{ mb: 2 }}>
-          <Typography fontWeight={700}>1.1Two-column start and print order</Typography>
+          <Typography fontWeight={700}>1.2Two-column start and print order</Typography>
           <Typography component="div" variant="body2">
-            Start at 1 (top-left), print 2 (top-right), then advance to the next row for 3 (left) and 4 (right). In the TSC driver, set media to 102 mm wide × 50 mm high, Landscape, with rotation off. In the print dialog choose TSC TTP-244 Pro and 100% / Actual size. Preview should show two stickers side by side.
+            Each two-sticker row is rotated 90° clockwise into a 50 × 102 mm page. Sticker 1 starts at the top and sticker 2 follows below it; the next pair follows on the next page. Match the TSC driver orientation to this preview and turn off any additional rotation.
           </Typography>
         </Alert>
       ) : (
@@ -124,7 +140,7 @@ export default function StickerPrinter() {
               </CardContent></Card>)}
             </Stack>
             {template.columns === 2 && activeLabels.length % 2 !== 0 && <Alert severity="info" sx={{ mt: 2 }}>The two-column 50 × 50 mm roll needs an even number of stickers for a complete row.</Alert>}
-            <Button fullWidth variant="contained" size="large" sx={{ mt: 3, py: 1.5 }} onClick={printLabels}>Print {activeLabels.length} sticker(s)</Button>
+            <Button fullWidth variant="contained" size="large" sx={{ mt: 3, py: 1.5 }} onClick={openPreview}>Preview before print · {activeLabels.length} sticker(s)</Button>
           </CardContent></Card>
         </Grid>
         <Grid item xs={12} lg={4}><Card variant="outlined"><CardContent>
@@ -133,18 +149,58 @@ export default function StickerPrinter() {
           <Divider sx={{ my: 2 }} /><Typography variant="body2" color="text.secondary">The browser cannot print silently. Use the print dialog to verify your TSC printer and label-media settings before sending each job.</Typography>
         </CardContent></Card></Grid>
       </Grid>
-      <div className="print-stage" aria-hidden="true" style={{ width: `${template.mediaWidth}mm` }}>
-        <style>{`@page { size: ${template.mediaWidth}mm ${template.labelHeight}mm; margin: 0; }`}</style>
+      <div className="print-stage" aria-hidden="true" style={{ width: `${printPageWidth}mm` }}>
+        <style>{`@page { size: ${printPageWidth}mm ${printPageHeight}mm; margin: 0; }`}</style>
         {template.columns === 2
           ? Array.from({ length: physicalRows }, (_, row) => (
-            <div className="print-small-row" key={row}>
-              {activeLabels.slice(row * 2, row * 2 + 2).map((label) => <PrintSticker key={label.id} label={label} templateId={templateId} stickerType={stickerType} />)}
+            <div className="print-small-row-page" key={row}>
+              <div className="print-small-row">
+                {activeLabels.slice(row * 2, row * 2 + 2).map((label) => <PrintSticker key={label.id} label={label} templateId={templateId} stickerType={stickerType} />)}
+              </div>
             </div>
           ))
           : activeLabels.map((label) => <PrintSticker key={label.id} label={label} templateId={templateId} stickerType={stickerType} />)}
       </div>
+      <Dialog open={previewOpen} onClose={() => setPreviewOpen(false)} maxWidth="md" fullWidth>
+        <DialogTitle>Print preview — {template.name}</DialogTitle>
+        <DialogContent dividers>
+          <Typography variant="body2" color="text.secondary" mb={2}>
+            Check the artwork and order. The first sticker is marked START; the print itself follows the numbered row order.
+          </Typography>
+          <StickerPreview labels={activeLabels} templateId={templateId} stickerType={stickerType} columns={template.columns} />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setPreviewOpen(false)}>Back to edit</Button>
+          <Button variant="contained" onClick={printLabels}>Continue to print</Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
+}
+
+function StickerPreview({ labels, templateId, stickerType, columns }) {
+  const renderLabel = (label, index) => (
+    <div className="preview-position" key={label.id}>
+      <div className="preview-order">{index === 0 ? `${index + 1} · START` : index + 1}</div>
+      <PrintSticker label={label} templateId={templateId} stickerType={stickerType} />
+    </div>
+  );
+
+  if (columns === 2) {
+    return (
+      <div className="preview-rows">
+        {Array.from({ length: Math.ceil(labels.length / 2) }, (_, row) => (
+          <div className="preview-page" key={row}>
+            <div className="preview-row">
+              {labels.slice(row * 2, row * 2 + 2).map((label, column) => renderLabel(label, row * 2 + column))}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return <div className="preview-rows">{labels.map(renderLabel)}</div>;
 }
 
 function PrintSticker({ label, templateId, stickerType }) {
