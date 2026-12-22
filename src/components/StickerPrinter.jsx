@@ -54,8 +54,8 @@ export default function StickerPrinter() {
   const template = TEMPLATES[templateId];
   const activeLabels = stickerType === 'scan' ? scanLabels : labels;
   const physicalRows = useMemo(() => template.columns === 2 ? Math.ceil(activeLabels.length / 2) : activeLabels.length, [activeLabels.length, template.columns]);
-  const printPageWidth = template.columns === 2 ? template.labelHeight : template.mediaWidth;
-  const printPageHeight = template.columns === 2 ? template.mediaWidth : template.labelHeight;
+  const printPageWidth = template.mediaWidth;
+  const printPageHeight = template.columns === 2 ? physicalRows * template.labelHeight : template.labelHeight;
 
   const updateProduct = (id, field, value) => setLabels((current) => current.map((item) => item.id === id ? { ...item, [field]: value, ...(field === 'qrId' && item.qrValue === item.qrId ? { qrValue: value } : {}) } : item));
   const updateScan = (id, field, value) => setScanLabels((current) => current.map((item) => item.id === id ? { ...item, [field]: value } : item));
@@ -100,9 +100,9 @@ export default function StickerPrinter() {
 
       {template.columns === 2 ? (
         <Alert severity="info" sx={{ mb: 2 }}>
-          <Typography fontWeight={700}>935696Two-column start and print order</Typography>
+          <Typography fontWeight={700}>1$Two-column roll setup</Typography>
           <Typography component="div" variant="body2">
-            Each two-sticker row is rotated 90° clockwise into a 50 × 102 mm page. Sticker 1 starts at the top and sticker 2 follows below it; the next pair follows on the next page. Match the TSC driver orientation to this preview and turn off any additional rotation.
+            Stickers print side-by-side in one matrix per batch. The page is 102 mm wide × {printPageHeight} mm long for this batch ({physicalRows} row(s)). Use this custom size instead of 4 × 6 in the TSC driver, select 100% / Actual size with no rotation, and let the printer driver handle the label gap and sensor.
           </Typography>
         </Alert>
       ) : (
@@ -149,16 +149,25 @@ export default function StickerPrinter() {
           <Divider sx={{ my: 2 }} /><Typography variant="body2" color="text.secondary">The browser cannot print silently. Use the print dialog to verify your TSC printer and label-media settings before sending each job.</Typography>
         </CardContent></Card></Grid>
       </Grid>
-      <div className="print-stage" aria-hidden="true" style={{ width: `${printPageWidth}mm` }}>
+      <div
+        className="print-stage"
+        aria-hidden="true"
+        style={{
+          width: `${printPageWidth}mm`,
+          '--media-width': `${template.mediaWidth}mm`,
+          '--label-width': `${template.labelWidth}mm`,
+          '--label-height': `${template.labelHeight}mm`,
+          '--page-height': `${printPageHeight}mm`,
+          '--column-gap': `${template.horizontalGap ?? 0}mm`,
+        }}
+      >
         <style>{`@page { size: ${printPageWidth}mm ${printPageHeight}mm; margin: 0; }`}</style>
         {template.columns === 2
-          ? Array.from({ length: physicalRows }, (_, row) => (
-            <div className="print-small-row-page" key={row}>
-              <div className="print-small-row">
-                {activeLabels.slice(row * 2, row * 2 + 2).map((label) => <PrintSticker key={label.id} label={label} templateId={templateId} stickerType={stickerType} />)}
-              </div>
+          ? (
+            <div className="print-small-sheet">
+              {activeLabels.map((label) => <PrintSticker key={label.id} label={label} templateId={templateId} stickerType={stickerType} />)}
             </div>
-          ))
+          )
           : activeLabels.map((label) => <PrintSticker key={label.id} label={label} templateId={templateId} stickerType={stickerType} />)}
       </div>
       <Dialog open={previewOpen} onClose={() => setPreviewOpen(false)} maxWidth="md" fullWidth>

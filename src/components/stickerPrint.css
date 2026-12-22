@@ -36,9 +36,7 @@
   body * { visibility: hidden !important; }
   .print-stage, .print-stage * { visibility: visible !important; }
   .print-stage { display: block !important; position: absolute; left: 0; top: 0; box-sizing: border-box; color: #000; font-family: Arial, Helvetica, sans-serif; }
-  .print-small-row-page { display: flex; align-items: center; justify-content: center; width: 50mm; height: 102mm; break-after: page; page-break-after: always; }
-  .print-small-row-page:last-child { break-after: auto; page-break-after: auto; }
-  .print-small-row { display: grid; direction: ltr; grid-template-columns: 50mm 50mm; column-gap: 2mm; width: 102mm; height: 50mm; transform: rotate(90deg); transform-origin: center; }
+  .print-small-sheet { display: grid; direction: ltr; grid-template-columns: repeat(2, var(--label-width)); grid-auto-rows: var(--label-height); column-gap: var(--column-gap); row-gap: 0; width: var(--media-width); height: var(--page-height); break-inside: avoid; page-break-inside: avoid; }
   .print-sticker { box-sizing: border-box; position: relative; overflow: hidden; border: .2mm solid #888; background: #fff; color: #000; padding: 1.2mm; break-inside: avoid; page-break-inside: avoid; }
   .print-small { width: 50mm; height: 50mm; }
   .print-medium { width: 100mm; height: 70mm; break-after: page; page-break-after: always; }

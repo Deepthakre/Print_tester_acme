@@ -67,12 +67,12 @@ Open `http://127.0.0.1:5173`, choose the sticker design and roll size, then clic
 
 ### Two-column 50 × 50 mm roll: setup and print direction
 
-The app rotates each two-sticker row 90° clockwise into a **50 × 102 mm** page. In the rotated output, sticker 1 starts at the top, sticker 2 follows below it, and each next pair follows on the next page.
+The app prints a single matrix per batch in the roll's native orientation: **102 mm media width × (50 mm × number of rows) label length**. Sticker 1 is the left column and sticker 2 is the right column. For four stickers, the print area is **102 × 100 mm**, forming a 2×2 matrix. There is no app-side rotation.
 
 1. Load the 50 × 50 mm two-column roll and calibrate the gap/black-mark sensor on the printer.
 2. Choose the **Small — 50 × 50 mm, two columns** roll in the app and add labels in pairs.
-3. Click **Preview before print**. Confirm the clockwise rotation and the numbered start/feed order, then click **Continue to print**.
-4. In the system print dialog, select **TSC TTP-244 Pro**, match the rotated preview orientation, and set scale to **100% / Actual size** with no fit-to-page scaling or additional rotation.
+3. Click **Preview before print**. Confirm sticker 1 is on the left and sticker 2 on the right, then click **Continue to print**.
+4. In the system print dialog, select **TSC TTP-244 Pro**, choose a custom size matching the batch (for four stickers, **102 mm wide × 100 mm long**), and set scale to **100% / Actual size** with no fit-to-page scaling or rotation. Do not select the **4 × 6 in** preset for a four-sticker batch; it requests 152.4 mm of feed length.
 5. If the system dialog preview does not match the app preview, cancel and correct the TSC driver media/orientation settings.
 6. Print two labels first, scan the QR codes, and check alignment, darkness and feed before printing a larger batch.
 
@@ -88,7 +88,7 @@ npm run build
 
 ## Important limitations
 
-- The printer has not been physically tested; verify the TSC driver's custom media, orientation, scaling, positioning, darkness and registration with a real test print.
+- The printer has not been physically tested; measure the total roll width, label width, inter-column gap and feed-direction label gap. Update `src/printing/printerConfig.js` if those measurements differ from 102 mm media width, 50 mm labels and 2 mm between columns. Verify the TSC driver's media size, scaling, positioning, darkness and registration with a one-row test print.
 - Browser printing requires the print dialog and cannot guarantee that the Windows default printer remains selected.
 - QR payloads are limited to 180 characters in the starter generator. Prefer a short unique ID or URL.
 
