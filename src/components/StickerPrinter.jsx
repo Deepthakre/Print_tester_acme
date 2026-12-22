@@ -100,7 +100,7 @@ export default function StickerPrinter() {
 
       {template.columns === 2 ? (
         <Alert severity="info" sx={{ mb: 2 }}>
-          <Typography fontWeight={700}>1.2Two-column start and print order</Typography>
+          <Typography fontWeight={700}>935696Two-column start and print order</Typography>
           <Typography component="div" variant="body2">
             Each two-sticker row is rotated 90° clockwise into a 50 × 102 mm page. Sticker 1 starts at the top and sticker 2 follows below it; the next pair follows on the next page. Match the TSC driver orientation to this preview and turn off any additional rotation.
           </Typography>
@@ -188,14 +188,8 @@ function StickerPreview({ labels, templateId, stickerType, columns }) {
 
   if (columns === 2) {
     return (
-      <div className="preview-rows">
-        {Array.from({ length: Math.ceil(labels.length / 2) }, (_, row) => (
-          <div className="preview-page" key={row}>
-            <div className="preview-row">
-              {labels.slice(row * 2, row * 2 + 2).map((label, column) => renderLabel(label, row * 2 + column))}
-            </div>
-          </div>
-        ))}
+      <div className="preview-grid">
+        {labels.map(renderLabel)}
       </div>
     );
   }
