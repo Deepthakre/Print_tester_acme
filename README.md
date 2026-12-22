@@ -1,9 +1,6 @@
 # ACME PAINTS QR Sticker Printer — TSC TTP-244 Pro
 
-React + Vite sticker printing project with two output paths:
-
-- Normal printer / Save as PDF for testing before the thermal printer is available.
-- Direct raw TSPL printing through QZ Tray for the TSC TTP-244 Pro.
+React + Vite sticker printing project for direct raw TSPL output through QZ Tray to the TSC TTP-244 Pro thermal printer. Normal printer and PDF printing are not supported.
 
 ## Sticker designs
 
@@ -50,27 +47,6 @@ The 50 × 50 mm product label uses the approved compact layout: QR on the left, 
 
 The 50 × 50 mm roll is a two-column roll. The number of labels must be even to complete each physical row.
 
-## Run without a TSC printer
-
-Requirements: Node.js 18 or newer.
-
-```bash
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173`.
-
-1. Keep Printing mode set to **Normal printer / Save as PDF (testing)**.
-2. Choose Product information sticker or QR scan sticker.
-3. Choose the roll size.
-4. Add, edit or remove stickers. Each new product receives a distinct suggested QR ID; the QR value can also be changed to a URL or other value.
-5. Click **Print test / Save as PDF**.
-6. In the browser print dialog, choose an A4 printer or Save as PDF, set scale to **100% / Actual size**, and disable **Fit to page**. Disable browser headers and footers.
-7. Measure the output with a ruler and scan each QR code.
-
-Normal print mode places labels at their specified physical dimensions on A4 paper. It verifies content, QR data and approximate layout/size only. It does not verify thermal darkness, label sensor calibration, feed direction, roll registration or the physical TSPL print path.
-
 ## Prepare for the TSC TTP-244 Pro
 
 Requirements:
@@ -109,7 +85,7 @@ Terminal 2:
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`, start QZ Tray, select **TSC TTP-244 Pro (thermal printer)** and click **Connect printer**.
+Open `http://127.0.0.1:5173`, start QZ Tray, and click **Connect printer**. The application is configured for the TSC TTP-244 Pro thermal printer only.
 
 ### Calibrate and test
 
@@ -123,7 +99,7 @@ The vertical gap between successive labels has not been measured. The app intent
 6. Adjust TSPL coordinates/font sizing if required for the actual stock/printer.
 7. Only then print a larger batch.
 
-The TSPL product layout uses the same fields and supplied footer as the PDF preview. Built-in TSPL fonts are used; Hindi, Marathi and other Unicode text need a bitmap/font-rendering implementation. Very small 50 × 50 mm footer text must be checked on the real thermal label.
+The TSPL product layout uses the configured fields and supplied footer. Built-in TSPL fonts are used; Hindi, Marathi and other Unicode text need a bitmap/font-rendering implementation. Very small 50 × 50 mm footer text must be checked on the real thermal label.
 
 ## Build
 
