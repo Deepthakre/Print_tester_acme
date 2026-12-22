@@ -209,14 +209,26 @@ function StickerPreview({ labels, templateId, stickerType, columns }) {
 function PrintSticker({ label, templateId, stickerType }) {
   if (stickerType === 'scan') return <div className={`print-sticker print-${templateId} scan-sticker`}><div className="scan-heading">SCAN QR CODE</div><QRCodeSVG value={label.qrValue || 'TEST-QR'} level="M" /><div className="scan-footer">PLEASE SCAN</div></div>;
   const details = [
-    `QR ID : ${label.qrId}`, `Product Name : ${label.productName}`, `Item Code : ${label.itemCode}`,
-    `Batch NO: ${label.batchNo}`, `USP NO : ${label.uspNo}`, `MFG Date : ${label.mfgDate}`,
-    `Size/Qty:${label.sizeQty}`, `MRP:${label.mrp}`,
+    { name: 'QR ID', value: label.qrId },
+    { name: 'Item Code', value: label.itemCode },
+    { name: 'Batch NO', value: label.batchNo },
+    { name: 'USP NO', value: label.uspNo },
+    { name: 'MFG Date', value: label.mfgDate },
+    { name: 'Size/Qty', value: label.sizeQty },
+    { name: 'MRP', value: label.mrp },
   ];
   return <div className={`print-sticker print-${templateId} product-sticker`}>
-    <div className="product-heading">ACME PAINTS 1.1</div><div className="double-rule" />
-    <div className="product-main"><div className="product-qr"><QRCodeSVG value={label.qrValue || 'TEST-QR'} level="M" /></div><div className="product-fields">{details.map((line) => <div key={line}>{line}</div>)}</div></div>
-    <div className="double-rule footer-rule" /><div className="product-footer">{Object.values(COMPANY).map((line) => <div key={line}>{line}</div>)}</div>
+    <div className="product-header">
+      <div className="product-heading">ACME PAINTS 1.1</div>
+      <div className="product-name"><span>Product Name:</span><span>{label.productName}</span></div>
+    </div>
+    <div className="double-rule" />
+    <div className="product-main">
+      <div className="product-qr"><QRCodeSVG value={label.qrValue || 'TEST-QR'} level="M" /></div>
+      <div className="product-fields">{details.map(({ name, value }) => <div className="product-field" key={name}><span className="product-field-label">{name}:</span><span className="product-field-value">{value}</span></div>)}</div>
+    </div>
+    <div className="double-rule footer-rule" />
+    <div className="product-footer">{Object.entries(COMPANY).map(([key, line]) => <div className={`company-line company-${key}`} key={key}>{line}</div>)}</div>
   </div>;
 }
 

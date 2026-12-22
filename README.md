@@ -13,7 +13,7 @@ React + Vite sticker printing project that opens the browser's print dialog with
 
 ### 2. Product information sticker
 
-The product label contains the heading `ACME PAINTS`, a double-line divider, a QR code on the left, eight product fields on the right, a second double-line divider, and the fixed company footer.
+The product label uses a bold `ACME PAINTS` heading, a boxed product-name row, a QR code on the left, the remaining product fields on the right, and the fixed company footer. All sticker text is bold; the email and website lines are bold italic.
 
 Product fields are individually editable for every sticker:
 
@@ -35,7 +35,7 @@ The company footer is fixed and preserved exactly as supplied:
 - `website: httsp://www.acmepaints.com/`
 - `hellpline:+942217922117`
 
-The 50 × 50 mm product label uses the approved compact layout: QR on the left, all product details on the right, and the full company footer below. Very small print is required to retain all supplied content. Check legibility on a real print before production.
+The 50 × 50 mm product label fills the sticker vertically with the brand and product name, QR/details section, and full company footer. Check small thermal text and QR readability on a real print before production.
 
 ## Supported media
 
