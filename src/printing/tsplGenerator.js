@@ -81,7 +81,7 @@ function smallProductLabel(label, x) {
   for (const item of company) {
     const maxChars = 46;
     const linesForItem = wrapText(item, maxChars);
-    if (linesForItem.length > 2) throw new Error(`Company footer line is too long for the 49 × 50 mm label: ${item}`);
+    if (linesForItem.length > 2) throw new Error(`Company footer line is too long for the 50 × 50 mm label: ${item}`);
     for (const line of linesForItem) {
       commands += textCommand(x + 1.5, y, line, '1');
       y += 1.65;
@@ -130,7 +130,7 @@ export function generateTSPL(templateId, labels, verticalGap, stickerType = 'pro
   if (!template) throw new Error('Select a valid sticker size.');
   if (!Array.isArray(labels) || labels.length === 0) throw new Error('Add at least one sticker.');
   if (!Number.isFinite(verticalGap) || verticalGap < 0 || verticalGap > 10) throw new Error('Enter the measured vertical gap (0–10 mm) for this roll before printing.');
-  if (template.columns === 2 && labels.length % 2 !== 0) throw new Error('The 49 × 50 mm two-column roll needs an even number of stickers.');
+  if (template.columns === 2 && labels.length % 2 !== 0) throw new Error('The 50 × 50 mm two-column roll needs an even number of stickers.');
   if (stickerType !== 'scan' && stickerType !== 'product') throw new Error('Select a valid sticker design.');
 
   let body = '';

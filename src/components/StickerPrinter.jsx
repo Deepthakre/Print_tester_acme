@@ -63,7 +63,7 @@ export default function StickerPrinter() {
   const removeLabel = (id) => stickerType === 'scan' ? setScanLabels((current) => current.filter((item) => item.id !== id)) : setLabels((current) => current.filter((item) => item.id !== id));
 
   const validate = () => {
-    if (template.columns === 2 && activeLabels.length % 2 !== 0) return 'The two-column 49 × 50 mm roll needs an even number of stickers. Add one more or remove one.';
+    if (template.columns === 2 && activeLabels.length % 2 !== 0) return 'The two-column 50 × 50 mm roll needs an even number of stickers. Add one more or remove one.';
     const missingIndex = activeLabels.findIndex((item) => !item.qrValue?.trim() || (stickerType === 'product' && (!item.qrId?.trim() || !item.productName?.trim())));
     if (missingIndex >= 0) return `Complete the required QR${stickerType === 'product' ? ', QR ID and Product Name' : ' data'} for Sticker ${missingIndex + 1}.`;
     return '';
@@ -100,7 +100,7 @@ export default function StickerPrinter() {
 
       {template.columns === 2 ? (
         <Alert severity="info" sx={{ mb: 2 }}>
-          <Typography fontWeight={700}>1$Two-column roll setup</Typography>
+          <Typography fontWeight={700}>1Two-column roll setup</Typography>
           <Typography component="div" variant="body2">
             Stickers print side-by-side in one matrix per batch. The page is 102 mm wide × {printPageHeight} mm long for this batch ({physicalRows} row(s)). Use this custom size instead of 4 × 6 in the TSC driver, select 100% / Actual size with no rotation, and let the printer driver handle the label gap and sensor.
           </Typography>
@@ -139,7 +139,7 @@ export default function StickerPrinter() {
                 <Box mt={2} display="flex" alignItems="center" gap={2}><QRCodeSVG value={label.qrValue || 'TEST-QR'} size={76} level="M" /><Typography variant="caption" color="text.secondary">Live QR preview · {label.qrValue || 'Enter QR data'}</Typography></Box>
               </CardContent></Card>)}
             </Stack>
-            {template.columns === 2 && activeLabels.length % 2 !== 0 && <Alert severity="info" sx={{ mt: 2 }}>The two-column 49 × 50 mm roll needs an even number of stickers for a complete row.</Alert>}
+            {template.columns === 2 && activeLabels.length % 2 !== 0 && <Alert severity="info" sx={{ mt: 2 }}>The two-column 50 × 50 mm roll needs an even number of stickers for a complete row.</Alert>}
             <Button fullWidth variant="contained" size="large" sx={{ mt: 3, py: 1.5 }} onClick={openPreview}>Preview before print · {activeLabels.length} sticker(s)</Button>
           </CardContent></Card>
         </Grid>
