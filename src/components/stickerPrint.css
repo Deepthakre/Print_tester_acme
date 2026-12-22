@@ -16,7 +16,7 @@
 
 .product-sticker { display: flex; flex-direction: column; justify-content: space-between; gap: .45mm; padding: 1.4mm; font-weight: 700; }
 .product-header { display: flex; flex-direction: column; gap: .35mm; text-align: center; }
-.print-small.product-sticker .product-header { padding-top: 1.5mm; }
+.print-small.product-sticker .product-header { padding-top: 1.9mm; }
 .product-heading { font-size: 8.5pt; line-height: 1; font-weight: 900; letter-spacing: .2mm; }
 .product-name { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .6mm; border: .2mm solid #000; padding: .4mm .6mm; font-size: 4.7pt; line-height: 1.1; font-weight: 800; text-align: left; overflow-wrap: anywhere; }
 .product-name span:first-child { white-space: nowrap; font-weight: 900; }
